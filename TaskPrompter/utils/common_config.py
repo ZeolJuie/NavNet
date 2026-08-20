@@ -76,6 +76,13 @@ def get_head(p, backbone_channels, task):
 def get_model(p):
     """ Return the model """
 
+    # NavNet owns its model definition and deliberately uses a public
+    # torchvision backbone.  Keep this branch before get_backbone(): the
+    # latter only contains the original TaskPrompter backbones.
+    if p['model'] == 'NavNet':
+        from models.navnet import NavNet
+        return NavNet(p)
+
     backbone, backbone_channels = get_backbone(p)
     if '3ddet' in p.TASKS.NAMES:
         p.det_head_params.neck_cfg.in_channels = backbone_channels
@@ -270,4 +277,3 @@ def get_optimizer(p, model):
         scheduler = torch.optim.MultiStepLR(optimizer, milestones=p.scheduler_kwargs.milestones, gamma=p.scheduler_kwargs.lr_decay_rate)
 
     return scheduler, optimizer
-
