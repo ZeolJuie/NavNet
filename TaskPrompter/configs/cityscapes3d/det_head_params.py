@@ -83,7 +83,7 @@ det_head_params = edict(
     in_channels=neck_out_chan,
     centerness_on_reg=True,
     norm_cfg=dict(type='GN', num_groups=32, requires_grad=True),
-    dcn_on_last_conv=True,
+    dcn_on_last_conv=False,
     conv_bias=True,
     use_direction_classifier=use_direction_classifier,
     group_reg_dims=group_reg_dims, 

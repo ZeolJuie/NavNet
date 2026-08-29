@@ -15,3 +15,4 @@ eggs/
 *.egg
 .mim
 eval_edge.sh
+outputs

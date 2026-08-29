@@ -35,6 +35,7 @@ ignore_invalid_area_depth: True
 # torchvision.ops.FeaturePyramidNetwork; it does not use TaskPrompter's
 # custom ViT/Swin backbone.
 model: NavNet
+navnet_backbone: resnet50
 navnet_pretrained: True
 navnet_fpn_channels: 256
 
